@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.25)
+project(axxora C CXX)
+add_executable(axxora main.cpp game.cpp)
+target_compile_options(axxora PRIVATE -O2)
+xsdk_add_xex(axxora NAME "Axxora")
