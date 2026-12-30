@@ -21,7 +21,7 @@ jobs:
           key: xsdk-gcc-${{ env.XSDK_REF }}
       - name: Build compiler (slow the first time)
         if: steps.toolchain.outputs.cache-hit != 'true'
-        run: PREFIX=$HOME/xsdk-gcc WORK=$HOME/work JOBS=$(nproc) ~/xsdk/tools/toolchain/build.sh
+        run: PREFIX=$HOME/xsdk-gcc WORK=$HOME/work JOBS=$(nproc) bash ~/xsdk/tools/toolchain/build.sh
       - name: Build SDK library
         run: make -C ~/xsdk -j$(nproc) build/libxsdk.a
       - name: Build game
